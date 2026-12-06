@@ -3,8 +3,8 @@ var builder = DistributedApplication.CreateBuilder(args);
 var postgres = builder.AddPostgres("postgres")
     .WithDataVolume();
 
-var projectsDb = postgres.AddDatabase("taskify_projects");
-var notificationsDb = postgres.AddDatabase("taskify_notifications");
+var projectsDb = postgres.AddDatabase("taskify-projects");
+var notificationsDb = postgres.AddDatabase("taskify-notifications");
 
 var notificationsService = builder.AddProject<Projects.Taskify_NotificationsService>("notifications-service")
     .WithReference(notificationsDb)

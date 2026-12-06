@@ -126,3 +126,20 @@ Task: "T016 [P] [US2] Add FluentValidation validators in src/Taskify.ProjectsSer
 - [X] T027 Add missing `@using Microsoft.AspNetCore.Components.Web` and `@using static Microsoft.AspNetCore.Components.Web.RenderMode` directives in `src/Taskify.Web/Components/App.razor` to fix `HeadOutlet` and `InteractiveServer` compile errors per US1/US2 (partial)
 - [X] T028 Update `Aspire.Hosting.AppHost` and `Aspire.Hosting.PostgreSQL` package versions in `src/Taskify.AppHost/Taskify.AppHost.csproj` to resolve `NU1903`/`NU1904` security advisories per Constitution I (partial)
 - [X] T029 Initialize `_newTaskAssigneeId = null;` in `src/Taskify.Web/Components/Pages/KanbanBoard.razor` to clear `CS0649` compiler warning per T025 (partial)
+
+## Phase 8: Convergence
+
+- [X] T030 Add `<RollForward>Major</RollForward>` to all executable `.csproj` files (`Taskify.AppHost`, `Taskify.ProjectsService`, `Taskify.NotificationsService`, `Taskify.Web`) so the solution runs on the installed .NET 11 runtime per US1/T026 (partial)
+- [X] T031 Update `OpenTelemetry.Exporter.OpenTelemetryProtocol` in `src/Taskify.ServiceDefaults/Taskify.ServiceDefaults.csproj` to a patched version to resolve `NU1902` advisory per Constitution I (partial)
+
+## Phase 9: Convergence
+
+- [X] T032 Rename Aspire Postgres database resource names from `taskify_projects`/`taskify_notifications` to `taskify-projects`/`taskify-notifications` in `src/Taskify.AppHost/Program.cs`, `src/Taskify.ProjectsService/Program.cs`, and `src/Taskify.NotificationsService/Program.cs` per US1/T002 (contradicts)
+
+## Phase 10: Convergence
+
+- [X] T033 Create `src/Taskify.AppHost/Properties/launchSettings.json` with `ASPNETCORE_URLS`, `DOTNET_DASHBOARD_OTLP_ENDPOINT_URL`, and `DOTNET_RESOURCE_SERVICE_ENDPOINT_URL` so `dotnet run --project src/Taskify.AppHost` launches the Aspire Dashboard per US1/T002 (missing)
+
+## Phase 11: Convergence
+
+- [X] T034 Set `"ASPIRE_ALLOW_UNSECURED_TRANSPORT": "true"` in `environmentVariables` of the `http` profile (or configure `https` `applicationUrl`) in `src/Taskify.AppHost/Properties/launchSettings.json` so `Taskify.AppHost` starts without `OptionsValidationException` per US1/T002 (partial)

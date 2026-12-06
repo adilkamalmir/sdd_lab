@@ -7,7 +7,7 @@ using Taskify.ProjectsService.Validators;
 var builder = WebApplication.CreateBuilder(args);
 
 builder.AddServiceDefaults();
-builder.AddNpgsqlDbContext<ProjectsDbContext>("taskify_projects");
+builder.AddNpgsqlDbContext<ProjectsDbContext>("taskify-projects");
 builder.Services.AddValidatorsFromAssemblyContaining<CreateProjectRequestValidator>();
 builder.Services.AddProblemDetails();
 builder.Services.AddHttpClient<NotificationPublisher>(client =>

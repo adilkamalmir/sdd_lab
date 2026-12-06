@@ -7,7 +7,7 @@ using Taskify.Shared;
 var builder = WebApplication.CreateBuilder(args);
 
 builder.AddServiceDefaults();
-builder.AddNpgsqlDbContext<NotificationsDbContext>("taskify_notifications");
+builder.AddNpgsqlDbContext<NotificationsDbContext>("taskify-notifications");
 builder.Services.AddSignalR();
 builder.Services.AddProblemDetails();
 
