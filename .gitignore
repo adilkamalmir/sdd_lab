@@ -1,0 +1,16 @@
+# .NET / C#
+bin/
+obj/
+*.user
+*.suo
+packages/
+*.nupkg
+TestResults/
+
+# OS & Editors
+.DS_Store
+Thumbs.db
+*.tmp
+*.swp
+.vscode/
+.idea/

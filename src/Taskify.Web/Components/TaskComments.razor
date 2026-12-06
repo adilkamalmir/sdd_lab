@@ -1,0 +1,63 @@
+@using Taskify.Shared
+@using Taskify.Web.Services
+@inject TaskifyApiClient Api
+@inject ActiveUserState UserState
+
+<details>
+    <summary>Comments (@_comments.Count)</summary>
+    @foreach (var c in _comments)
+    {
+        <div style="font-size: 0.85em; margin: 0.25rem 0;">
+            <strong>@c.AuthorName</strong>: @c.Body
+            @if (UserState.CurrentUser is not null && (UserState.CurrentUser.Id == c.AuthorId || UserState.CurrentUser.Role == UserRole.ProductManager))
+            {
+                <button @onclick="() => DeleteCommentAsync(c.Id)">Delete</button>
+            }
+        </div>
+    }
+    <input @bind="_newComment" placeholder="Add comment..." />
+    <button @onclick="AddCommentAsync">Post</button>
+    @if (!string.IsNullOrEmpty(_error))
+    {
+        <div style="color: red; font-size: 0.8em;">@_error</div>
+    }
+</details>
+
+@code {
+    [Parameter] public Guid TaskId { get; set; }
+    private List<CommentDto> _comments = [];
+    private string _newComment = string.Empty;
+    private string? _error;
+
+    protected override async Task OnInitializedAsync() =>
+        _comments = await Api.GetCommentsAsync(TaskId) ?? [];
+
+    private async Task AddCommentAsync()
+    {
+        _error = null;
+        var res = await Api.AddCommentAsync(TaskId, _newComment);
+        if (res.IsSuccessStatusCode)
+        {
+            _newComment = string.Empty;
+            _comments = await Api.GetCommentsAsync(TaskId) ?? [];
+        }
+        else
+        {
+            _error = await res.Content.ReadAsStringAsync();
+        }
+    }
+
+    private async Task DeleteCommentAsync(Guid commentId)
+    {
+        _error = null;
+        var res = await Api.DeleteCommentAsync(commentId);
+        if (res.IsSuccessStatusCode)
+        {
+            _comments = await Api.GetCommentsAsync(TaskId) ?? [];
+        }
+        else
+        {
+            _error = await res.Content.ReadAsStringAsync();
+        }
+    }
+}

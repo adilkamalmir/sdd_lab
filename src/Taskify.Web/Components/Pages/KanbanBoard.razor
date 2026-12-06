@@ -1,0 +1,130 @@
+@page "/projects/{ProjectId:guid}"
+@using Microsoft.AspNetCore.SignalR.Client
+@using Taskify.Shared
+@using Taskify.Web.Services
+@inject TaskifyApiClient Api
+@inject ActiveUserState UserState
+@implements IAsyncDisposable
+
+<a href="/">← Back to Projects</a>
+<h2>Kanban Board (@UserState.CurrentUser?.DisplayName)</h2>
+
+@if (!string.IsNullOrEmpty(_error))
+{
+    <p style="color: red;">@_error</p>
+}
+
+<div style="margin-bottom: 1rem;">
+    <input @bind="_newTaskTitle" placeholder="New task title" />
+    <select @bind="_newTaskAssigneeId">
+        <option value="">Unassigned</option>
+        @foreach (var u in _users)
+        {
+            <option value="@u.Id">@u.DisplayName</option>
+        }
+    </select>
+    <button @onclick="CreateTaskAsync">Add Task</button>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem;">
+    @foreach (var status in Enum.GetValues<KanbanStatus>())
+    {
+        <div style="border: 1px solid #ccc; padding: 0.5rem; min-height: 300px;"
+             ondragover="event.preventDefault();"
+             @ondrop="() => OnDropAsync(status)">
+            <h3>@status</h3>
+            @foreach (var task in _tasks.Where(t => t.Status == status))
+            {
+                <div draggable="true"
+                     @ondragstart="() => _draggedTask = task"
+                     style="border: 1px solid #888; padding: 0.5rem; margin-bottom: 0.5rem; background: #fafafa;">
+                    <strong>@task.Title</strong>
+                    <div>
+                        Assignee:
+                        <select value="@task.AssigneeId" @onchange="e => OnReassignAsync(task.Id, e.Value?.ToString())">
+                            <option value="">Unassigned</option>
+                            @foreach (var u in _users)
+                            {
+                                <option value="@u.Id">@u.DisplayName</option>
+                            }
+                        </select>
+                    </div>
+                    <TaskComments TaskId="task.Id" />
+                </div>
+            }
+        </div>
+    }
+</div>
+
+@code {
+    [Parameter] public Guid ProjectId { get; set; }
+
+    private List<UserDto> _users = [];
+    private List<TaskDto> _tasks = [];
+    private TaskDto? _draggedTask;
+    private string _newTaskTitle = string.Empty;
+    private Guid? _newTaskAssigneeId = null;
+    private string? _error;
+    private HubConnection? _hub;
+
+    protected override async Task OnInitializedAsync()
+    {
+        _users = await Api.GetUsersAsync() ?? [];
+        if (UserState.CurrentUser is null && _users.Count > 0) UserState.SetUser(_users[0]);
+        await LoadTasksAsync();
+
+        _hub = new HubConnectionBuilder()
+            .WithUrl("http://notifications-service/hubs/notifications")
+            .WithAutomaticReconnect()
+            .Build();
+
+        _hub.On<object>("BoardUpdated", async _ =>
+        {
+            await LoadTasksAsync();
+            await InvokeAsync(StateHasChanged);
+        });
+
+        try { await _hub.StartAsync(); } catch { /* SignalR optional if service starting */ }
+    }
+
+    private async Task LoadTasksAsync() => _tasks = await Api.GetTasksAsync(ProjectId) ?? [];
+
+    private async Task CreateTaskAsync()
+    {
+        _error = null;
+        var res = await Api.CreateTaskAsync(ProjectId, new CreateTaskRequest(_newTaskTitle, null, _newTaskAssigneeId));
+        if (res.IsSuccessStatusCode)
+        {
+            _newTaskTitle = string.Empty;
+            await LoadTasksAsync();
+        }
+        else
+        {
+            _error = await res.Content.ReadAsStringAsync();
+        }
+    }
+
+    private async Task OnDropAsync(KanbanStatus targetStatus)
+    {
+        if (_draggedTask is null || _draggedTask.Status == targetStatus) return;
+        _error = null;
+        var res = await Api.UpdateTaskStatusAsync(_draggedTask.Id, targetStatus);
+        if (res.IsSuccessStatusCode) await LoadTasksAsync();
+        else _error = await res.Content.ReadAsStringAsync();
+        _draggedTask = null;
+    }
+
+    private async Task OnReassignAsync(Guid taskId, string? rawUserId)
+    {
+        _error = null;
+        Guid? assigneeId = Guid.TryParse(rawUserId, out var id) ? id : null;
+        var res = await Api.UpdateTaskAssigneeAsync(taskId, assigneeId);
+        if (res.IsSuccessStatusCode) await LoadTasksAsync();
+        else _error = await res.Content.ReadAsStringAsync();
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        if (_hub is not null) await _hub.DisposeAsync();
+    }
+}

@@ -1,0 +1,161 @@
+openapi: 3.0.3
+info:
+  title: Taskify Projects & Tasks API
+  version: 1.0.0
+  description: REST API for managing predefined users, projects, Kanban tasks, and comments.
+paths:
+  /api/users:
+    get:
+      summary: List the 5 predefined users
+      responses:
+        "200":
+          description: List of predefined users
+  /api/projects:
+    get:
+      summary: List all projects
+      responses:
+        "200":
+          description: List of projects
+    post:
+      summary: Create a new project
+      parameters:
+        - $ref: "#/components/parameters/ActiveUserId"
+      responses:
+        "201":
+          description: Project created
+        "400":
+          description: Validation error (ProblemDetails)
+  /api/projects/{projectId}/tasks:
+    get:
+      summary: List tasks for a project
+      parameters:
+        - name: projectId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          description: List of tasks
+        "404":
+          description: Project not found
+    post:
+      summary: Create a task in a project (starts in ToDo)
+      parameters:
+        - $ref: "#/components/parameters/ActiveUserId"
+        - name: projectId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "201":
+          description: Task created
+        "400":
+          description: Validation error
+  /api/tasks/{taskId}/status:
+    patch:
+      summary: Move task to another Kanban column (backward moves require ProductManager)
+      parameters:
+        - $ref: "#/components/parameters/ActiveUserId"
+        - name: taskId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          description: Task status updated
+        "400":
+          description: Invalid column or transition
+        "403":
+          description: Backward move requires ProductManager role
+  /api/tasks/{taskId}/assignee:
+    patch:
+      summary: Reassign or unassign a task (requires ProductManager or current assignee)
+      parameters:
+        - $ref: "#/components/parameters/ActiveUserId"
+        - name: taskId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          description: Task assignee updated
+        "400":
+          description: Invalid assignee user ID
+        "403":
+          description: Only ProductManager or current assignee can reassign
+  /api/tasks/{taskId}/comments:
+    get:
+      summary: List comments for a task
+      parameters:
+        - name: taskId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          description: List of comments
+    post:
+      summary: Add a comment to a task
+      parameters:
+        - $ref: "#/components/parameters/ActiveUserId"
+        - name: taskId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "201":
+          description: Comment created
+        "400":
+          description: Empty or invalid comment
+  /api/comments/{commentId}:
+    put:
+      summary: Edit a comment (author or ProductManager only)
+      parameters:
+        - $ref: "#/components/parameters/ActiveUserId"
+        - name: commentId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          description: Comment updated
+        "403":
+          description: Forbidden
+    delete:
+      summary: Delete a comment (author or ProductManager only)
+      parameters:
+        - $ref: "#/components/parameters/ActiveUserId"
+        - name: commentId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "204":
+          description: Comment deleted
+        "403":
+          description: Forbidden
+components:
+  parameters:
+    ActiveUserId:
+      name: X-Taskify-User-Id
+      in: header
+      required: true
+      schema:
+        type: string
+        format: uuid

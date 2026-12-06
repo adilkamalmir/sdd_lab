@@ -1,0 +1,45 @@
+openapi: 3.0.3
+info:
+  title: Taskify Notifications API
+  version: 1.0.0
+  description: REST API and SignalR hub (/hubs/notifications) for user notifications and real-time Kanban board updates.
+paths:
+  /api/notifications:
+    get:
+      summary: List notifications for the active user
+      parameters:
+        - name: X-Taskify-User-Id
+          in: header
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          description: List of notifications
+    post:
+      summary: Internal/service endpoint to publish a notification and broadcast real-time board event
+      responses:
+        "202":
+          description: Notification accepted and broadcast via SignalR
+  /api/notifications/{notificationId}/read:
+    patch:
+      summary: Mark a notification as read
+      parameters:
+        - name: X-Taskify-User-Id
+          in: header
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - name: notificationId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          description: Notification marked as read
+        "404":
+          description: Notification not found

@@ -1,0 +1,81 @@
+@page "/"
+@using Taskify.Shared
+@using Taskify.Web.Services
+@inject TaskifyApiClient Api
+@inject ActiveUserState UserState
+
+<h1>Taskify Kanban Platform</h1>
+
+<div style="margin-bottom: 1rem;">
+    <label><strong>Active User:</strong></label>
+    <select @onchange="OnUserChanged" value="@UserState.CurrentUser?.Id">
+        @foreach (var user in _users)
+        {
+            <option value="@user.Id">@user.DisplayName (@user.Role)</option>
+        }
+    </select>
+</div>
+
+<h2>Create Project</h2>
+<div style="margin-bottom: 1rem;">
+    <input @bind="_newProjectName" placeholder="Project name" />
+    <input @bind="_newProjectDesc" placeholder="Description (optional)" />
+    <button @onclick="CreateProjectAsync">Create</button>
+    @if (!string.IsNullOrEmpty(_error))
+    {
+        <p style="color: red;">@_error</p>
+    }
+</div>
+
+<h2>Projects</h2>
+<ul>
+    @foreach (var project in _projects)
+    {
+        <li>
+            <a href="/projects/@project.Id">@project.Name</a> — @project.Description
+        </li>
+    }
+</ul>
+
+@code {
+    private List<UserDto> _users = [];
+    private List<ProjectDto> _projects = [];
+    private string _newProjectName = string.Empty;
+    private string? _newProjectDesc;
+    private string? _error;
+
+    protected override async Task OnInitializedAsync()
+    {
+        _users = await Api.GetUsersAsync() ?? [];
+        if (UserState.CurrentUser is null && _users.Count > 0)
+        {
+            UserState.SetUser(_users[0]);
+        }
+        _projects = await Api.GetProjectsAsync() ?? [];
+    }
+
+    private void OnUserChanged(ChangeEventArgs e)
+    {
+        if (Guid.TryParse(e.Value?.ToString(), out var id))
+        {
+            var user = _users.FirstOrDefault(u => u.Id == id);
+            if (user is not null) UserState.SetUser(user);
+        }
+    }
+
+    private async Task CreateProjectAsync()
+    {
+        _error = null;
+        var res = await Api.CreateProjectAsync(new CreateProjectRequest(_newProjectName, _newProjectDesc));
+        if (res.IsSuccessStatusCode)
+        {
+            _newProjectName = string.Empty;
+            _newProjectDesc = null;
+            _projects = await Api.GetProjectsAsync() ?? [];
+        }
+        else
+        {
+            _error = await res.Content.ReadAsStringAsync();
+        }
+    }
+}
