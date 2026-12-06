@@ -162,3 +162,8 @@ Task: "T016 [P] [US2] Add FluentValidation validators in src/Taskify.ProjectsSer
 ## Phase 15: Convergence
 
 - [X] T041 Retarget `src/Taskify.Web/Taskify.Web.csproj` and `tests/Taskify.Web.Tests/Taskify.Web.Tests.csproj` to `net11.0` (matching the installed .NET 11 SDK/runtime) and add `<ImportMap />` + `@Assets["_framework/blazor.web.js"]` in `src/Taskify.Web/Components/App.razor` so `_framework/blazor.web.js` is emitted in `staticwebassets.endpoints.json` and served with 200 OK, then run `dotnet test` and `robot` until all tests pass per US1/US2/US3/T009/T039 (contradicts)
+
+## Phase 16: Convergence
+
+- [X] T042 Run `Taskify.AppHost` and capture screenshots of the live UI (projects list, Kanban board with tasks, and expanded comments) into `docs/screenshots/` per Constitution IV (missing)
+- [X] T043 Create root `README.md` with embedded screenshots, architecture overview, prerequisites, run instructions, user guide, API reference, and test instructions (.NET + Robot Selenium), and add `.venv-robot/` and `tests/robot/results/` to `.gitignore` per Constitution IV (missing)

@@ -1,388 +1,388 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<robot generator="Robot 7.5.1 (Python 3.15.2 on darwin)" generated="2026-12-05T22:37:46.001866" rpa="false" schemaversion="5">
+<robot generator="Robot 7.5.1 (Python 3.15.2 on darwin)" generated="2026-12-05T22:43:31.167736" rpa="false" schemaversion="5">
 <suite id="s1" name="Taskify Ui" source="/Users/adilmir/sdd_lab/sdd_lab/tests/robot/taskify_ui.robot">
 <kw name="Open Taskify Browser" type="SETUP">
 <kw name="Get Current Date" owner="DateTime">
-<msg time="2026-12-05T22:37:46.115555" level="INFO">${ts} = 1796528266.115515</msg>
+<msg time="2026-12-05T22:43:31.285255" level="INFO">${ts} = 1796528611.285217</msg>
 <var>${ts}</var>
 <arg>result_format=epoch</arg>
 <doc>Returns current local or UTC time with an optional increment.</doc>
-<status status="PASS" start="2026-12-05T22:37:46.115417" elapsed="0.000158"/>
+<status status="PASS" start="2026-12-05T22:43:31.285133" elapsed="0.000138"/>
 </kw>
 <kw name="Set Suite Variable" owner="BuiltIn">
-<msg time="2026-12-05T22:37:46.115807" level="INFO">${PROJECT_NAME} = Robot Test Project 1796528266.115515</msg>
+<msg time="2026-12-05T22:43:31.285494" level="INFO">${PROJECT_NAME} = Robot Test Project 1796528611.285217</msg>
 <arg>${PROJECT_NAME}</arg>
 <arg>Robot Test Project ${ts}</arg>
 <doc>Makes the variable available everywhere within the scope of the current suite.</doc>
-<status status="PASS" start="2026-12-05T22:37:46.115660" elapsed="0.000167"/>
+<status status="PASS" start="2026-12-05T22:43:31.285352" elapsed="0.000162"/>
 </kw>
 <kw name="Open Browser" owner="SeleniumLibrary">
-<msg time="2026-12-05T22:37:46.116028" level="INFO">Opening browser 'headlesschrome' to base url 'http://localhost:5100'.</msg>
+<msg time="2026-12-05T22:43:31.285698" level="INFO">Opening browser 'headlesschrome' to base url 'http://localhost:5100'.</msg>
 <arg>${BASE_URL}</arg>
 <arg>${BROWSER}</arg>
 <doc>Opens a new browser instance to the optional ``url``.</doc>
-<status status="PASS" start="2026-12-05T22:37:46.115946" elapsed="1.084189"/>
+<status status="PASS" start="2026-12-05T22:43:31.285628" elapsed="0.918558"/>
 </kw>
 <kw name="Set Selenium Timeout" owner="SeleniumLibrary">
 <arg>10s</arg>
 <doc>Sets the timeout that is used by various keywords.</doc>
-<status status="PASS" start="2026-12-05T22:37:47.200394" elapsed="0.000834"/>
+<status status="PASS" start="2026-12-05T22:43:32.204404" elapsed="0.001021"/>
 </kw>
 <kw name="Wait Until Page Contains" owner="SeleniumLibrary">
 <arg>Taskify Kanban Platform</arg>
 <doc>Waits until ``text`` appears on the current page.</doc>
-<status status="PASS" start="2026-12-05T22:37:47.201304" elapsed="0.220234"/>
+<status status="PASS" start="2026-12-05T22:43:32.205498" elapsed="0.213386"/>
 </kw>
-<status status="PASS" start="2026-12-05T22:37:46.115110" elapsed="1.306545"/>
+<status status="PASS" start="2026-12-05T22:43:31.284848" elapsed="1.134115"/>
 </kw>
 <test id="s1-t1" name="User Can Switch Profiles And See Sample Projects" line="21">
 <kw name="Wait Until Page Contains" owner="SeleniumLibrary">
 <arg>Taskify Platform</arg>
 <doc>Waits until ``text`` appears on the current page.</doc>
-<status status="PASS" start="2026-12-05T22:37:47.422321" elapsed="0.004203"/>
+<status status="PASS" start="2026-12-05T22:43:32.419344" elapsed="0.003214"/>
 </kw>
 <kw name="Wait Until Page Contains" owner="SeleniumLibrary">
 <arg>Mobile Companion</arg>
 <doc>Waits until ``text`` appears on the current page.</doc>
-<status status="PASS" start="2026-12-05T22:37:47.426687" elapsed="0.003446"/>
+<status status="PASS" start="2026-12-05T22:43:32.422693" elapsed="0.002919"/>
 </kw>
 <kw name="Wait Until Page Contains" owner="SeleniumLibrary">
 <arg>Observability &amp; SRE</arg>
 <doc>Waits until ``text`` appears on the current page.</doc>
-<status status="PASS" start="2026-12-05T22:37:47.430259" elapsed="0.002750"/>
+<status status="PASS" start="2026-12-05T22:43:32.425706" elapsed="0.002592"/>
 </kw>
 <kw name="Get List Items" owner="SeleniumLibrary">
-<msg time="2026-12-05T22:37:47.457405" level="INFO">${options} = ['Alice (PM) (ProductManager)', 'Bob (Eng) (Engineer)', 'Charlie (Eng) (Engineer)', 'Diana (Eng) (Engineer)', 'Evan (Eng) (Engineer)']</msg>
+<msg time="2026-12-05T22:43:32.448843" level="INFO">${options} = ['Alice (PM) (ProductManager)', 'Bob (Eng) (Engineer)', 'Charlie (Eng) (Engineer)', 'Diana (Eng) (Engineer)', 'Evan (Eng) (Engineer)']</msg>
 <var>${options}</var>
 <arg>xpath=//select</arg>
 <doc>Returns all labels or values of selection list ``locator``.</doc>
-<status status="PASS" start="2026-12-05T22:37:47.433133" elapsed="0.024301"/>
+<status status="PASS" start="2026-12-05T22:43:32.428382" elapsed="0.020492"/>
 </kw>
 <kw name="Length Should Be" owner="BuiltIn">
-<msg time="2026-12-05T22:37:47.457832" level="INFO">Length is 5.</msg>
+<msg time="2026-12-05T22:43:32.449301" level="INFO">Length is 5.</msg>
 <arg>${options}</arg>
 <arg>5</arg>
 <doc>Verifies that the length of the given item is correct.</doc>
-<status status="PASS" start="2026-12-05T22:37:47.457562" elapsed="0.000292"/>
+<status status="PASS" start="2026-12-05T22:43:32.449005" elapsed="0.000318"/>
 </kw>
 <doc>Verifies US1: 5 predefined users and 3 sample projects load without login.</doc>
-<status status="PASS" start="2026-12-05T22:37:47.421860" elapsed="0.036063"/>
+<status status="PASS" start="2026-12-05T22:43:32.419044" elapsed="0.030352"/>
 </test>
 <test id="s1-t2" name="User Can Create A New Project" line="29">
 <kw name="Input Text" owner="SeleniumLibrary">
-<msg time="2026-12-05T22:37:47.458308" level="INFO">Typing text 'Robot Test Project 1796528266.115515' into text field 'xpath=//input[@placeholder="Project name"]'.</msg>
+<msg time="2026-12-05T22:43:32.449774" level="INFO">Typing text 'Robot Test Project 1796528611.285217' into text field 'xpath=//input[@placeholder="Project name"]'.</msg>
 <arg>xpath=//input[@placeholder="Project name"]</arg>
 <arg>${PROJECT_NAME}</arg>
 <doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
-<status status="PASS" start="2026-12-05T22:37:47.458196" elapsed="0.088695"/>
+<status status="PASS" start="2026-12-05T22:43:32.449676" elapsed="0.074263"/>
 </kw>
 <kw name="Input Text" owner="SeleniumLibrary">
-<msg time="2026-12-05T22:37:47.547174" level="INFO">Typing text 'Created by Selenium Robot' into text field 'xpath=//input[@placeholder="Description (optional)"]'.</msg>
+<msg time="2026-12-05T22:43:32.524255" level="INFO">Typing text 'Created by Selenium Robot' into text field 'xpath=//input[@placeholder="Description (optional)"]'.</msg>
 <arg>xpath=//input[@placeholder="Description (optional)"]</arg>
 <arg>Created by Selenium Robot</arg>
 <doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
-<status status="PASS" start="2026-12-05T22:37:47.547038" elapsed="0.021571"/>
+<status status="PASS" start="2026-12-05T22:43:32.524115" elapsed="0.022273"/>
 </kw>
 <kw name="Click Button" owner="SeleniumLibrary">
-<msg time="2026-12-05T22:37:47.568874" level="INFO">Clicking button 'xpath=//button[normalize-space()="Create"]'.</msg>
+<msg time="2026-12-05T22:43:32.546666" level="INFO">Clicking button 'xpath=//button[normalize-space()="Create"]'.</msg>
 <arg>xpath=//button[normalize-space()="Create"]</arg>
 <doc>Clicks the button identified by ``locator``.</doc>
-<status status="PASS" start="2026-12-05T22:37:47.568743" elapsed="0.022807"/>
+<status status="PASS" start="2026-12-05T22:43:32.546539" elapsed="0.019563"/>
 </kw>
 <kw name="Wait Until Page Contains" owner="SeleniumLibrary">
 <arg>${PROJECT_NAME}</arg>
 <doc>Waits until ``text`` appears on the current page.</doc>
-<status status="PASS" start="2026-12-05T22:37:47.591677" elapsed="0.211363"/>
+<status status="PASS" start="2026-12-05T22:43:32.566238" elapsed="0.208816"/>
 </kw>
 <doc>Verifies US2/FR-003: creating a new project adds it to the list.</doc>
-<status status="PASS" start="2026-12-05T22:37:47.458030" elapsed="0.345130"/>
+<status status="PASS" start="2026-12-05T22:43:32.449511" elapsed="0.325878"/>
 </test>
 <test id="s1-t3" name="User Can Create And Move Tasks With Role Enforcement" line="36">
 <kw name="Click Link" owner="SeleniumLibrary">
-<msg time="2026-12-05T22:37:47.803654" level="INFO">Clicking link 'xpath=//a[normalize-space()="Robot Test Project 1796528266.115515"]'.</msg>
+<msg time="2026-12-05T22:43:32.776537" level="INFO">Clicking link 'xpath=//a[normalize-space()="Robot Test Project 1796528611.285217"]'.</msg>
 <arg>xpath=//a[normalize-space()="${PROJECT_NAME}"]</arg>
 <doc>Clicks a link identified by ``locator``.</doc>
-<status status="PASS" start="2026-12-05T22:37:47.803505" elapsed="0.037136"/>
+<status status="PASS" start="2026-12-05T22:43:32.776147" elapsed="0.048467"/>
 </kw>
 <kw name="Wait Until Page Contains" owner="SeleniumLibrary">
 <arg>Kanban Board</arg>
 <doc>Waits until ``text`` appears on the current page.</doc>
-<status status="PASS" start="2026-12-05T22:37:47.840780" elapsed="0.006341"/>
+<status status="PASS" start="2026-12-05T22:43:32.824761" elapsed="0.004671"/>
 </kw>
 <kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
 <arg>xpath=//div[@data-testid="column-ToDo"]</arg>
 <doc>Waits until the element ``locator`` is visible.</doc>
-<status status="PASS" start="2026-12-05T22:37:47.847264" elapsed="0.005359"/>
+<status status="PASS" start="2026-12-05T22:43:32.829572" elapsed="0.006151"/>
 </kw>
 <kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
 <arg>xpath=//div[@data-testid="column-Done"]</arg>
 <doc>Waits until the element ``locator`` is visible.</doc>
-<status status="PASS" start="2026-12-05T22:37:47.852709" elapsed="0.003584"/>
+<status status="PASS" start="2026-12-05T22:43:32.835839" elapsed="0.005182"/>
 </kw>
 <kw name="Go To" owner="SeleniumLibrary">
-<msg time="2026-12-05T22:37:47.856421" level="INFO">Opening url 'http://localhost:5100'</msg>
+<msg time="2026-12-05T22:43:32.841246" level="INFO">Opening url 'http://localhost:5100'</msg>
 <arg>${BASE_URL}</arg>
 <doc>Navigates the current browser window to the provided ``url``.</doc>
-<status status="PASS" start="2026-12-05T22:37:47.856362" elapsed="0.015303"/>
+<status status="PASS" start="2026-12-05T22:43:32.841158" elapsed="0.014100"/>
 </kw>
 <kw name="Wait Until Page Contains" owner="SeleniumLibrary">
 <arg>Taskify Kanban Platform</arg>
 <doc>Waits until ``text`` appears on the current page.</doc>
-<status status="PASS" start="2026-12-05T22:37:47.871825" elapsed="0.208829"/>
+<status status="PASS" start="2026-12-05T22:43:32.855418" elapsed="0.209816"/>
 </kw>
 <kw name="Select From List By Label" owner="SeleniumLibrary">
-<msg time="2026-12-05T22:37:48.080930" level="INFO">Selecting options from selection list 'xpath=//select' by label Bob (Eng) (Engineer).</msg>
+<msg time="2026-12-05T22:43:33.065710" level="INFO">Selecting options from selection list 'xpath=//select' by label Bob (Eng) (Engineer).</msg>
 <arg>xpath=//select</arg>
 <arg>Bob (Eng) (Engineer)</arg>
 <doc>Selects options from selection list ``locator`` by ``labels``.</doc>
-<status status="PASS" start="2026-12-05T22:37:48.080784" elapsed="0.023864"/>
+<status status="PASS" start="2026-12-05T22:43:33.065485" elapsed="0.030153"/>
 </kw>
 <kw name="Click Link" owner="SeleniumLibrary">
-<msg time="2026-12-05T22:37:48.105118" level="INFO">Clicking link 'xpath=//a[normalize-space()="Robot Test Project 1796528266.115515"]'.</msg>
+<msg time="2026-12-05T22:43:33.096202" level="INFO">Clicking link 'xpath=//a[normalize-space()="Robot Test Project 1796528611.285217"]'.</msg>
 <arg>xpath=//a[normalize-space()="${PROJECT_NAME}"]</arg>
 <doc>Clicks a link identified by ``locator``.</doc>
-<status status="PASS" start="2026-12-05T22:37:48.104898" elapsed="0.017214"/>
+<status status="PASS" start="2026-12-05T22:43:33.095838" elapsed="0.019634"/>
 </kw>
 <kw name="Wait Until Page Contains" owner="SeleniumLibrary">
 <arg>Kanban Board (Bob (Eng))</arg>
 <doc>Waits until ``text`` appears on the current page.</doc>
-<status status="PASS" start="2026-12-05T22:37:48.122389" elapsed="0.007564"/>
+<status status="PASS" start="2026-12-05T22:43:33.115612" elapsed="0.003750"/>
 </kw>
 <kw name="Input Text" owner="SeleniumLibrary">
-<msg time="2026-12-05T22:37:48.130310" level="INFO">Typing text 'Robot Kanban Task' into text field 'xpath=//input[@placeholder="New task title"]'.</msg>
+<msg time="2026-12-05T22:43:33.119647" level="INFO">Typing text 'Robot Kanban Task' into text field 'xpath=//input[@placeholder="New task title"]'.</msg>
 <arg>xpath=//input[@placeholder="New task title"]</arg>
 <arg>Robot Kanban Task</arg>
 <doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
-<status status="PASS" start="2026-12-05T22:37:48.130154" elapsed="0.017979"/>
+<status status="PASS" start="2026-12-05T22:43:33.119522" elapsed="0.022159"/>
 </kw>
 <kw name="Click Button" owner="SeleniumLibrary">
-<msg time="2026-12-05T22:37:48.148396" level="INFO">Clicking button 'xpath=//button[normalize-space()="Add Task"]'.</msg>
+<msg time="2026-12-05T22:43:33.142000" level="INFO">Clicking button 'xpath=//button[normalize-space()="Add Task"]'.</msg>
 <arg>xpath=//button[normalize-space()="Add Task"]</arg>
 <doc>Clicks the button identified by ``locator``.</doc>
-<status status="PASS" start="2026-12-05T22:37:48.148270" elapsed="0.019624"/>
+<status status="PASS" start="2026-12-05T22:43:33.141859" elapsed="0.018364"/>
 </kw>
 <kw name="Wait Until Element Contains" owner="SeleniumLibrary">
 <arg>xpath=//div[@data-testid="column-ToDo"]</arg>
 <arg>Robot Kanban Task</arg>
 <doc>Waits until the element ``locator`` contains ``text``.</doc>
-<status status="PASS" start="2026-12-05T22:37:48.168030" elapsed="0.210786"/>
+<status status="PASS" start="2026-12-05T22:43:33.160395" elapsed="0.210796"/>
 </kw>
 <kw name="Set Variable" owner="BuiltIn">
-<msg time="2026-12-05T22:37:48.379188" level="INFO">${move_select} = xpath=//div[@data-testid="column-ToDo"]//div[@data-testid="task-card"][.//strong[text()="Robot Kanban Task"]]//select[@data-testid="move-select"]</msg>
+<msg time="2026-12-05T22:43:33.371508" level="INFO">${move_select} = xpath=//div[@data-testid="column-ToDo"]//div[@data-testid="task-card"][.//strong[text()="Robot Kanban Task"]]//select[@data-testid="move-select"]</msg>
 <var>${move_select}</var>
 <arg>xpath=//div[@data-testid="column-ToDo"]//div[@data-testid="task-card"][.//strong[text()="Robot Kanban Task"]]//select[@data-testid="move-select"]</arg>
 <doc>Returns the given values which can then be assigned to a variable.</doc>
-<status status="PASS" start="2026-12-05T22:37:48.378990" elapsed="0.000214"/>
+<status status="PASS" start="2026-12-05T22:43:33.371335" elapsed="0.000188"/>
 </kw>
 <kw name="Select From List By Value" owner="SeleniumLibrary">
-<msg time="2026-12-05T22:37:48.379377" level="INFO">Selecting options from selection list 'xpath=//div[@data-testid="column-ToDo"]//div[@data-testid="task-card"][.//strong[text()="Robot Kanban Task"]]//select[@data-testid="move-select"]' by value InProgress.</msg>
+<msg time="2026-12-05T22:43:33.371685" level="INFO">Selecting options from selection list 'xpath=//div[@data-testid="column-ToDo"]//div[@data-testid="task-card"][.//strong[text()="Robot Kanban Task"]]//select[@data-testid="move-select"]' by value InProgress.</msg>
 <arg>${move_select}</arg>
 <arg>InProgress</arg>
 <doc>Selects options from selection list ``locator`` by ``values``.</doc>
-<status status="PASS" start="2026-12-05T22:37:48.379273" elapsed="0.016297"/>
+<status status="PASS" start="2026-12-05T22:43:33.371586" elapsed="0.016961"/>
 </kw>
 <kw name="Wait Until Element Contains" owner="SeleniumLibrary">
 <arg>xpath=//div[@data-testid="column-InProgress"]</arg>
 <arg>Robot Kanban Task</arg>
 <doc>Waits until the element ``locator`` contains ``text``.</doc>
-<status status="PASS" start="2026-12-05T22:37:48.395920" elapsed="0.216327"/>
+<status status="PASS" start="2026-12-05T22:43:33.388770" elapsed="0.215548"/>
 </kw>
 <kw name="Set Variable" owner="BuiltIn">
-<msg time="2026-12-05T22:37:48.612558" level="INFO">${move_back} = xpath=//div[@data-testid="column-InProgress"]//div[@data-testid="task-card"][.//strong[text()="Robot Kanban Task"]]//select[@data-testid="move-select"]</msg>
+<msg time="2026-12-05T22:43:33.604648" level="INFO">${move_back} = xpath=//div[@data-testid="column-InProgress"]//div[@data-testid="task-card"][.//strong[text()="Robot Kanban Task"]]//select[@data-testid="move-select"]</msg>
 <var>${move_back}</var>
 <arg>xpath=//div[@data-testid="column-InProgress"]//div[@data-testid="task-card"][.//strong[text()="Robot Kanban Task"]]//select[@data-testid="move-select"]</arg>
 <doc>Returns the given values which can then be assigned to a variable.</doc>
-<status status="PASS" start="2026-12-05T22:37:48.612384" elapsed="0.000189"/>
+<status status="PASS" start="2026-12-05T22:43:33.604458" elapsed="0.000208"/>
 </kw>
 <kw name="Select From List By Value" owner="SeleniumLibrary">
-<msg time="2026-12-05T22:37:48.612735" level="INFO">Selecting options from selection list 'xpath=//div[@data-testid="column-InProgress"]//div[@data-testid="task-card"][.//strong[text()="Robot Kanban Task"]]//select[@data-testid="move-select"]' by value ToDo.</msg>
+<msg time="2026-12-05T22:43:33.604850" level="INFO">Selecting options from selection list 'xpath=//div[@data-testid="column-InProgress"]//div[@data-testid="task-card"][.//strong[text()="Robot Kanban Task"]]//select[@data-testid="move-select"]' by value ToDo.</msg>
 <arg>${move_back}</arg>
 <arg>ToDo</arg>
 <doc>Selects options from selection list ``locator`` by ``values``.</doc>
-<status status="PASS" start="2026-12-05T22:37:48.612635" elapsed="0.017863"/>
+<status status="PASS" start="2026-12-05T22:43:33.604735" elapsed="0.017277"/>
 </kw>
 <kw name="Wait Until Page Contains Element" owner="SeleniumLibrary">
 <arg>xpath=//p[@style="color: red;"]</arg>
 <doc>Waits until the element ``locator`` appears on the current page.</doc>
-<status status="PASS" start="2026-12-05T22:37:48.630869" elapsed="0.211969"/>
+<status status="PASS" start="2026-12-05T22:43:33.622176" elapsed="0.216412"/>
 </kw>
 <kw name="Go To" owner="SeleniumLibrary">
-<msg time="2026-12-05T22:37:48.843145" level="INFO">Opening url 'http://localhost:5100'</msg>
+<msg time="2026-12-05T22:43:33.839567" level="INFO">Opening url 'http://localhost:5100'</msg>
 <arg>${BASE_URL}</arg>
 <doc>Navigates the current browser window to the provided ``url``.</doc>
-<status status="PASS" start="2026-12-05T22:37:48.843022" elapsed="0.021116"/>
+<status status="PASS" start="2026-12-05T22:43:33.839119" elapsed="0.025209"/>
 </kw>
 <kw name="Wait Until Page Contains" owner="SeleniumLibrary">
 <arg>Taskify Kanban Platform</arg>
 <doc>Waits until ``text`` appears on the current page.</doc>
-<status status="PASS" start="2026-12-05T22:37:48.864404" elapsed="0.211144"/>
+<status status="PASS" start="2026-12-05T22:43:33.864662" elapsed="0.212600"/>
 </kw>
 <kw name="Select From List By Label" owner="SeleniumLibrary">
-<msg time="2026-12-05T22:37:49.075820" level="INFO">Selecting options from selection list 'xpath=//select' by label Alice (PM) (ProductManager).</msg>
+<msg time="2026-12-05T22:43:34.077608" level="INFO">Selecting options from selection list 'xpath=//select' by label Alice (PM) (ProductManager).</msg>
 <arg>xpath=//select</arg>
 <arg>Alice (PM) (ProductManager)</arg>
 <doc>Selects options from selection list ``locator`` by ``labels``.</doc>
-<status status="PASS" start="2026-12-05T22:37:49.075683" elapsed="0.013759"/>
+<status status="PASS" start="2026-12-05T22:43:34.077435" elapsed="0.016984"/>
 </kw>
 <kw name="Click Link" owner="SeleniumLibrary">
-<msg time="2026-12-05T22:37:49.089721" level="INFO">Clicking link 'xpath=//a[normalize-space()="Robot Test Project 1796528266.115515"]'.</msg>
+<msg time="2026-12-05T22:43:34.094713" level="INFO">Clicking link 'xpath=//a[normalize-space()="Robot Test Project 1796528611.285217"]'.</msg>
 <arg>xpath=//a[normalize-space()="${PROJECT_NAME}"]</arg>
 <doc>Clicks a link identified by ``locator``.</doc>
-<status status="PASS" start="2026-12-05T22:37:49.089577" elapsed="0.019109"/>
+<status status="PASS" start="2026-12-05T22:43:34.094559" elapsed="0.017679"/>
 </kw>
 <kw name="Wait Until Page Contains" owner="SeleniumLibrary">
 <arg>Kanban Board (Alice (PM))</arg>
 <doc>Waits until ``text`` appears on the current page.</doc>
-<status status="PASS" start="2026-12-05T22:37:49.108829" elapsed="0.006208"/>
+<status status="PASS" start="2026-12-05T22:43:34.112470" elapsed="0.209560"/>
 </kw>
 <kw name="Set Variable" owner="BuiltIn">
-<msg time="2026-12-05T22:37:49.115370" level="INFO">${pm_move_back} = xpath=//div[@data-testid="column-InProgress"]//div[@data-testid="task-card"][.//strong[text()="Robot Kanban Task"]]//select[@data-testid="move-select"]</msg>
+<msg time="2026-12-05T22:43:34.322553" level="INFO">${pm_move_back} = xpath=//div[@data-testid="column-InProgress"]//div[@data-testid="task-card"][.//strong[text()="Robot Kanban Task"]]//select[@data-testid="move-select"]</msg>
 <var>${pm_move_back}</var>
 <arg>xpath=//div[@data-testid="column-InProgress"]//div[@data-testid="task-card"][.//strong[text()="Robot Kanban Task"]]//select[@data-testid="move-select"]</arg>
 <doc>Returns the given values which can then be assigned to a variable.</doc>
-<status status="PASS" start="2026-12-05T22:37:49.115178" elapsed="0.000206"/>
+<status status="PASS" start="2026-12-05T22:43:34.322256" elapsed="0.000322"/>
 </kw>
 <kw name="Select From List By Value" owner="SeleniumLibrary">
-<msg time="2026-12-05T22:37:49.115558" level="INFO">Selecting options from selection list 'xpath=//div[@data-testid="column-InProgress"]//div[@data-testid="task-card"][.//strong[text()="Robot Kanban Task"]]//select[@data-testid="move-select"]' by value ToDo.</msg>
+<msg time="2026-12-05T22:43:34.322862" level="INFO">Selecting options from selection list 'xpath=//div[@data-testid="column-InProgress"]//div[@data-testid="task-card"][.//strong[text()="Robot Kanban Task"]]//select[@data-testid="move-select"]' by value ToDo.</msg>
 <arg>${pm_move_back}</arg>
 <arg>ToDo</arg>
 <doc>Selects options from selection list ``locator`` by ``values``.</doc>
-<status status="PASS" start="2026-12-05T22:37:49.115451" elapsed="0.016174"/>
+<status status="PASS" start="2026-12-05T22:43:34.322689" elapsed="0.019518"/>
 </kw>
 <kw name="Wait Until Element Contains" owner="SeleniumLibrary">
 <arg>xpath=//div[@data-testid="column-ToDo"]</arg>
 <arg>Robot Kanban Task</arg>
 <doc>Waits until the element ``locator`` contains ``text``.</doc>
-<status status="PASS" start="2026-12-05T22:37:49.131793" elapsed="0.211270"/>
+<status status="PASS" start="2026-12-05T22:43:34.342400" elapsed="0.220482"/>
 </kw>
 <doc>Verifies US2/FR-005: task creation, forward move, Engineer backward block, and PM backward move.</doc>
-<status status="PASS" start="2026-12-05T22:37:47.803299" elapsed="1.539892"/>
+<status status="PASS" start="2026-12-05T22:43:32.775607" elapsed="1.787602"/>
 </test>
 <test id="s1-t4" name="User Can Reassign Task With Role Enforcement" line="75">
 <kw name="Set Variable" owner="BuiltIn">
-<msg time="2026-12-05T22:37:49.344350" level="INFO">${assignee_select} = xpath=//div[@data-testid="column-ToDo"]//div[@data-testid="task-card"][.//strong[text()="Robot Kanban Task"]]//select[@data-testid="assignee-select"]</msg>
+<msg time="2026-12-05T22:43:34.564376" level="INFO">${assignee_select} = xpath=//div[@data-testid="column-ToDo"]//div[@data-testid="task-card"][.//strong[text()="Robot Kanban Task"]]//select[@data-testid="assignee-select"]</msg>
 <var>${assignee_select}</var>
 <arg>xpath=//div[@data-testid="column-ToDo"]//div[@data-testid="task-card"][.//strong[text()="Robot Kanban Task"]]//select[@data-testid="assignee-select"]</arg>
 <doc>Returns the given values which can then be assigned to a variable.</doc>
-<status status="PASS" start="2026-12-05T22:37:49.343484" elapsed="0.000904"/>
+<status status="PASS" start="2026-12-05T22:43:34.563961" elapsed="0.000451"/>
 </kw>
 <kw name="Select From List By Label" owner="SeleniumLibrary">
-<msg time="2026-12-05T22:37:49.344645" level="INFO">Selecting options from selection list 'xpath=//div[@data-testid="column-ToDo"]//div[@data-testid="task-card"][.//strong[text()="Robot Kanban Task"]]//select[@data-testid="assignee-select"]' by label Bob (Eng).</msg>
+<msg time="2026-12-05T22:43:34.564813" level="INFO">Selecting options from selection list 'xpath=//div[@data-testid="column-ToDo"]//div[@data-testid="task-card"][.//strong[text()="Robot Kanban Task"]]//select[@data-testid="assignee-select"]' by label Bob (Eng).</msg>
 <arg>${assignee_select}</arg>
 <arg>Bob (Eng)</arg>
 <doc>Selects options from selection list ``locator`` by ``labels``.</doc>
-<status status="PASS" start="2026-12-05T22:37:49.344494" elapsed="0.048377"/>
+<status status="PASS" start="2026-12-05T22:43:34.564568" elapsed="0.034390"/>
 </kw>
 <kw name="Go To" owner="SeleniumLibrary">
-<msg time="2026-12-05T22:37:49.393228" level="INFO">Opening url 'http://localhost:5100'</msg>
+<msg time="2026-12-05T22:43:34.599470" level="INFO">Opening url 'http://localhost:5100'</msg>
 <arg>${BASE_URL}</arg>
 <doc>Navigates the current browser window to the provided ``url``.</doc>
-<status status="PASS" start="2026-12-05T22:37:49.393082" elapsed="0.020417"/>
+<status status="PASS" start="2026-12-05T22:43:34.599259" elapsed="0.015333"/>
 </kw>
 <kw name="Wait Until Page Contains" owner="SeleniumLibrary">
 <arg>Taskify Kanban Platform</arg>
 <doc>Waits until ``text`` appears on the current page.</doc>
-<status status="PASS" start="2026-12-05T22:37:49.414081" elapsed="0.214024"/>
+<status status="PASS" start="2026-12-05T22:43:34.614826" elapsed="0.210749"/>
 </kw>
 <kw name="Select From List By Label" owner="SeleniumLibrary">
-<msg time="2026-12-05T22:37:49.628510" level="INFO">Selecting options from selection list 'xpath=//select' by label Charlie (Eng) (Engineer).</msg>
+<msg time="2026-12-05T22:43:34.825889" level="INFO">Selecting options from selection list 'xpath=//select' by label Charlie (Eng) (Engineer).</msg>
 <arg>xpath=//select</arg>
 <arg>Charlie (Eng) (Engineer)</arg>
 <doc>Selects options from selection list ``locator`` by ``labels``.</doc>
-<status status="PASS" start="2026-12-05T22:37:49.628271" elapsed="0.027373"/>
+<status status="PASS" start="2026-12-05T22:43:34.825729" elapsed="0.030316"/>
 </kw>
 <kw name="Click Link" owner="SeleniumLibrary">
-<msg time="2026-12-05T22:37:49.656096" level="INFO">Clicking link 'xpath=//a[normalize-space()="Robot Test Project 1796528266.115515"]'.</msg>
+<msg time="2026-12-05T22:43:34.856341" level="INFO">Clicking link 'xpath=//a[normalize-space()="Robot Test Project 1796528611.285217"]'.</msg>
 <arg>xpath=//a[normalize-space()="${PROJECT_NAME}"]</arg>
 <doc>Clicks a link identified by ``locator``.</doc>
-<status status="PASS" start="2026-12-05T22:37:49.655890" elapsed="0.029455"/>
+<status status="PASS" start="2026-12-05T22:43:34.856193" elapsed="0.017063"/>
 </kw>
 <kw name="Wait Until Page Contains" owner="SeleniumLibrary">
 <arg>Kanban Board (Charlie (Eng))</arg>
 <doc>Waits until ``text`` appears on the current page.</doc>
-<status status="PASS" start="2026-12-05T22:37:49.685527" elapsed="0.210391"/>
+<status status="PASS" start="2026-12-05T22:43:34.873411" elapsed="0.004612"/>
 </kw>
 <kw name="Set Variable" owner="BuiltIn">
-<msg time="2026-12-05T22:37:49.896263" level="INFO">${charlie_select} = xpath=//div[@data-testid="column-ToDo"]//div[@data-testid="task-card"][.//strong[text()="Robot Kanban Task"]]//select[@data-testid="assignee-select"]</msg>
+<msg time="2026-12-05T22:43:34.878398" level="INFO">${charlie_select} = xpath=//div[@data-testid="column-ToDo"]//div[@data-testid="task-card"][.//strong[text()="Robot Kanban Task"]]//select[@data-testid="assignee-select"]</msg>
 <var>${charlie_select}</var>
 <arg>xpath=//div[@data-testid="column-ToDo"]//div[@data-testid="task-card"][.//strong[text()="Robot Kanban Task"]]//select[@data-testid="assignee-select"]</arg>
 <doc>Returns the given values which can then be assigned to a variable.</doc>
-<status status="PASS" start="2026-12-05T22:37:49.896072" elapsed="0.000207"/>
+<status status="PASS" start="2026-12-05T22:43:34.878182" elapsed="0.000232"/>
 </kw>
 <kw name="Select From List By Label" owner="SeleniumLibrary">
-<msg time="2026-12-05T22:37:49.896470" level="INFO">Selecting options from selection list 'xpath=//div[@data-testid="column-ToDo"]//div[@data-testid="task-card"][.//strong[text()="Robot Kanban Task"]]//select[@data-testid="assignee-select"]' by label Diana (Eng).</msg>
+<msg time="2026-12-05T22:43:34.878766" level="INFO">Selecting options from selection list 'xpath=//div[@data-testid="column-ToDo"]//div[@data-testid="task-card"][.//strong[text()="Robot Kanban Task"]]//select[@data-testid="assignee-select"]' by label Diana (Eng).</msg>
 <arg>${charlie_select}</arg>
 <arg>Diana (Eng)</arg>
 <doc>Selects options from selection list ``locator`` by ``labels``.</doc>
-<status status="PASS" start="2026-12-05T22:37:49.896345" elapsed="0.020840"/>
+<status status="PASS" start="2026-12-05T22:43:34.878605" elapsed="0.022714"/>
 </kw>
 <kw name="Wait Until Page Contains Element" owner="SeleniumLibrary">
 <arg>xpath=//p[@style="color: red;"]</arg>
 <doc>Waits until the element ``locator`` appears on the current page.</doc>
-<status status="PASS" start="2026-12-05T22:37:49.917589" elapsed="0.208966"/>
+<status status="PASS" start="2026-12-05T22:43:34.901586" elapsed="0.209135"/>
 </kw>
 <doc>Verifies FR-004: PM can assign task, another Engineer cannot reassign it.</doc>
-<status status="PASS" start="2026-12-05T22:37:49.343294" elapsed="0.783441"/>
+<status status="PASS" start="2026-12-05T22:43:34.563478" elapsed="0.547354"/>
 </test>
 <test id="s1-t5" name="User Can Add Comment On Task" line="90">
 <kw name="Set Variable" owner="BuiltIn">
-<msg time="2026-12-05T22:37:50.127565" level="INFO">${summary} = xpath=//div[@data-testid="column-ToDo"]//div[@data-testid="task-card"][.//strong[text()="Robot Kanban Task"]]//details/summary</msg>
+<msg time="2026-12-05T22:43:35.111243" level="INFO">${summary} = xpath=//div[@data-testid="column-ToDo"]//div[@data-testid="task-card"][.//strong[text()="Robot Kanban Task"]]//details/summary</msg>
 <var>${summary}</var>
 <arg>xpath=//div[@data-testid="column-ToDo"]//div[@data-testid="task-card"][.//strong[text()="Robot Kanban Task"]]//details/summary</arg>
 <doc>Returns the given values which can then be assigned to a variable.</doc>
-<status status="PASS" start="2026-12-05T22:37:50.127229" elapsed="0.000386"/>
+<status status="PASS" start="2026-12-05T22:43:35.111093" elapsed="0.000163"/>
 </kw>
 <kw name="Click Element" owner="SeleniumLibrary">
-<msg time="2026-12-05T22:37:50.128087" level="INFO">Clicking element 'xpath=//div[@data-testid="column-ToDo"]//div[@data-testid="task-card"][.//strong[text()="Robot Kanban Task"]]//details/summary'.</msg>
+<msg time="2026-12-05T22:43:35.111418" level="INFO">Clicking element 'xpath=//div[@data-testid="column-ToDo"]//div[@data-testid="task-card"][.//strong[text()="Robot Kanban Task"]]//details/summary'.</msg>
 <arg>${summary}</arg>
 <doc>Click the element identified by ``locator``.</doc>
-<status status="PASS" start="2026-12-05T22:37:50.127900" elapsed="0.021644"/>
+<status status="PASS" start="2026-12-05T22:43:35.111328" elapsed="0.015853"/>
 </kw>
 <kw name="Set Variable" owner="BuiltIn">
-<msg time="2026-12-05T22:37:50.150024" level="INFO">${comment_input} = xpath=//div[@data-testid="column-ToDo"]//div[@data-testid="task-card"][.//strong[text()="Robot Kanban Task"]]//input[@placeholder="Add comment..."]</msg>
+<msg time="2026-12-05T22:43:35.127589" level="INFO">${comment_input} = xpath=//div[@data-testid="column-ToDo"]//div[@data-testid="task-card"][.//strong[text()="Robot Kanban Task"]]//input[@placeholder="Add comment..."]</msg>
 <var>${comment_input}</var>
 <arg>xpath=//div[@data-testid="column-ToDo"]//div[@data-testid="task-card"][.//strong[text()="Robot Kanban Task"]]//input[@placeholder="Add comment..."]</arg>
 <doc>Returns the given values which can then be assigned to a variable.</doc>
-<status status="PASS" start="2026-12-05T22:37:50.149712" elapsed="0.000335"/>
+<status status="PASS" start="2026-12-05T22:43:35.127354" elapsed="0.000251"/>
 </kw>
 <kw name="Wait Until Element Is Visible" owner="SeleniumLibrary">
 <arg>${comment_input}</arg>
 <doc>Waits until the element ``locator`` is visible.</doc>
-<status status="PASS" start="2026-12-05T22:37:50.150153" elapsed="0.006787"/>
+<status status="PASS" start="2026-12-05T22:43:35.127713" elapsed="0.005979"/>
 </kw>
 <kw name="Input Text" owner="SeleniumLibrary">
-<msg time="2026-12-05T22:37:50.157306" level="INFO">Typing text 'Verified via Robot Selenium' into text field 'xpath=//div[@data-testid="column-ToDo"]//div[@data-testid="task-card"][.//strong[text()="Robot Kanban Task"]]//input[@placeholder="Add comment..."]'.</msg>
+<msg time="2026-12-05T22:43:35.134016" level="INFO">Typing text 'Verified via Robot Selenium' into text field 'xpath=//div[@data-testid="column-ToDo"]//div[@data-testid="task-card"][.//strong[text()="Robot Kanban Task"]]//input[@placeholder="Add comment..."]'.</msg>
 <arg>${comment_input}</arg>
 <arg>Verified via Robot Selenium</arg>
 <doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
-<status status="PASS" start="2026-12-05T22:37:50.157121" elapsed="0.021315"/>
+<status status="PASS" start="2026-12-05T22:43:35.133856" elapsed="0.024120"/>
 </kw>
 <kw name="Set Variable" owner="BuiltIn">
-<msg time="2026-12-05T22:37:50.178783" level="INFO">${post_btn} = xpath=//div[@data-testid="column-ToDo"]//div[@data-testid="task-card"][.//strong[text()="Robot Kanban Task"]]//button[normalize-space()="Post"]</msg>
+<msg time="2026-12-05T22:43:35.158338" level="INFO">${post_btn} = xpath=//div[@data-testid="column-ToDo"]//div[@data-testid="task-card"][.//strong[text()="Robot Kanban Task"]]//button[normalize-space()="Post"]</msg>
 <var>${post_btn}</var>
 <arg>xpath=//div[@data-testid="column-ToDo"]//div[@data-testid="task-card"][.//strong[text()="Robot Kanban Task"]]//button[normalize-space()="Post"]</arg>
 <doc>Returns the given values which can then be assigned to a variable.</doc>
-<status status="PASS" start="2026-12-05T22:37:50.178577" elapsed="0.000220"/>
+<status status="PASS" start="2026-12-05T22:43:35.158118" elapsed="0.000237"/>
 </kw>
 <kw name="Click Button" owner="SeleniumLibrary">
-<msg time="2026-12-05T22:37:50.178958" level="INFO">Clicking button 'xpath=//div[@data-testid="column-ToDo"]//div[@data-testid="task-card"][.//strong[text()="Robot Kanban Task"]]//button[normalize-space()="Post"]'.</msg>
+<msg time="2026-12-05T22:43:35.158528" level="INFO">Clicking button 'xpath=//div[@data-testid="column-ToDo"]//div[@data-testid="task-card"][.//strong[text()="Robot Kanban Task"]]//button[normalize-space()="Post"]'.</msg>
 <arg>${post_btn}</arg>
 <doc>Clicks the button identified by ``locator``.</doc>
-<status status="PASS" start="2026-12-05T22:37:50.178860" elapsed="0.017649"/>
+<status status="PASS" start="2026-12-05T22:43:35.158431" elapsed="0.018127"/>
 </kw>
 <kw name="Wait Until Page Contains" owner="SeleniumLibrary">
 <arg>Verified via Robot Selenium</arg>
 <doc>Waits until ``text`` appears on the current page.</doc>
-<status status="PASS" start="2026-12-05T22:37:50.196667" elapsed="0.214781"/>
+<status status="PASS" start="2026-12-05T22:43:35.176736" elapsed="0.209020"/>
 </kw>
 <doc>Verifies US3/FR-006: expanding comments and posting displays comment on the task card.</doc>
-<status status="PASS" start="2026-12-05T22:37:50.126894" elapsed="0.284901"/>
+<status status="PASS" start="2026-12-05T22:43:35.110926" elapsed="0.275018"/>
 </test>
 <kw name="Close All Browsers" owner="SeleniumLibrary" type="TEARDOWN">
 <doc>Closes all open browsers and resets the browser cache.</doc>
-<status status="PASS" start="2026-12-05T22:37:50.412562" elapsed="0.071231"/>
+<status status="PASS" start="2026-12-05T22:43:35.386381" elapsed="0.068419"/>
 </kw>
-<status status="PASS" start="2026-12-05T22:37:46.002331" elapsed="4.481511"/>
+<status status="PASS" start="2026-12-05T22:43:31.168178" elapsed="4.286667"/>
 </suite>
 <statistics>
 <total>

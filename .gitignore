@@ -14,3 +14,7 @@ Thumbs.db
 *.swp
 .vscode/
 .idea/
+
+# Python / Robot Framework
+.venv-robot/
+tests/robot/results/
