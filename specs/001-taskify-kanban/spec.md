@@ -8,6 +8,14 @@
 
 **Input**: User description: "Develop Taskify, a team productivity platform where predefined users create projects, assign tasks, comment, and move tasks across Kanban columns (To Do, In Progress, In Review, Done). Five users (one product manager, four engineers), three sample projects, no login for this first phase."
 
+## Clarifications
+
+### Session 2026-12-05
+
+- Q: Can users move a task card freely between any of the four Kanban columns, or are column transitions restricted? → A: Forward-only with rework: tasks can move forward freely, but moving backward requires the Product Manager role.
+- Q: Once a user posts a comment on a task card, can they edit or delete it, or are comments permanent? → A: Author or PM: the comment's author or the Product Manager can edit or delete comments.
+- Q: After a task card is created, who can reassign it to another user or unassign it? → A: PM or current assignee: only the Product Manager or the task's current assignee can change or remove the assignee.
+
 ## User Scenarios & Testing *(mandatory)*
 
 ### User Story 1 - Select Predefined User & Browse Sample Projects (Priority: P1)
@@ -69,9 +77,9 @@ As a predefined user, I can add comments to any task so team members can collabo
 - **FR-001**: System MUST provide 5 predefined user profiles (1 Product Manager, 4 Engineers) selectable without authentication or login in this first phase.
 - **FR-002**: System MUST pre-populate 3 sample projects with initial tasks distributed across Kanban columns on first launch.
 - **FR-003**: Users MUST be able to create new projects with a validated name and optional description.
-- **FR-004**: Users MUST be able to create tasks within a project, specifying a validated title, optional description, and an optional assignee from the 5 predefined users.
-- **FR-005**: Users MUST be able to move tasks between the four fixed Kanban columns: `To Do`, `In Progress`, `In Review`, and `Done`.
-- **FR-006**: Users MUST be able to add comments to tasks, with each comment recording the active user as the author and a creation timestamp.
+- **FR-004**: Users MUST be able to create tasks within a project, specifying a validated title, optional description, and an optional assignee from the 5 predefined users; reassigning or unassigning an existing task MUST be restricted to users with the `Product Manager` role or the task's current assignee.
+- **FR-005**: Users MUST be able to move tasks forward freely between the four fixed Kanban columns (`To Do`, `In Progress`, `In Review`, `Done`), while moving a task backward to an earlier column MUST be restricted to users with the `Product Manager` role.
+- **FR-006**: Users MUST be able to add comments to tasks, with each comment recording the active user as the author and a creation timestamp; editing or deleting a comment MUST be restricted to the comment's author or a user with the `Product Manager` role.
 - **FR-007**: System MUST validate and sanitize all user inputs (project names, task titles, descriptions, comments, user selections, and column transitions) before processing, rejecting invalid or malformed inputs with explicit error messages.
 
 ### Key Entities *(include if feature involves data)*
