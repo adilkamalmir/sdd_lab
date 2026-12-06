@@ -1,7 +1,6 @@
 var builder = DistributedApplication.CreateBuilder(args);
 
-var postgres = builder.AddPostgres("postgres")
-    .WithDataVolume();
+var postgres = builder.AddPostgres("postgres");
 
 var projectsDb = postgres.AddDatabase("taskify-projects");
 var notificationsDb = postgres.AddDatabase("taskify-notifications");

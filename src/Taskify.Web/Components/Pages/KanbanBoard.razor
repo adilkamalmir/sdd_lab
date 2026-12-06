@@ -29,19 +29,30 @@
 <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem;">
     @foreach (var status in Enum.GetValues<KanbanStatus>())
     {
-        <div style="border: 1px solid #ccc; padding: 0.5rem; min-height: 300px;"
+        <div data-testid="column-@status"
+             style="border: 1px solid #ccc; padding: 0.5rem; min-height: 300px;"
              ondragover="event.preventDefault();"
              @ondrop="() => OnDropAsync(status)">
             <h3>@status</h3>
             @foreach (var task in _tasks.Where(t => t.Status == status))
             {
                 <div draggable="true"
+                     data-testid="task-card"
                      @ondragstart="() => _draggedTask = task"
                      style="border: 1px solid #888; padding: 0.5rem; margin-bottom: 0.5rem; background: #fafafa;">
                     <strong>@task.Title</strong>
                     <div>
+                        Move:
+                        <select data-testid="move-select" value="@task.Status" @onchange="e => OnMoveSelectAsync(task.Id, e.Value?.ToString())">
+                            @foreach (var target in Enum.GetValues<KanbanStatus>())
+                            {
+                                <option value="@target">@target</option>
+                            }
+                        </select>
+                    </div>
+                    <div>
                         Assignee:
-                        <select value="@task.AssigneeId" @onchange="e => OnReassignAsync(task.Id, e.Value?.ToString())">
+                        <select data-testid="assignee-select" value="@task.AssigneeId" @onchange="e => OnReassignAsync(task.Id, e.Value?.ToString())">
                             <option value="">Unassigned</option>
                             @foreach (var u in _users)
                             {
@@ -69,9 +80,16 @@
 
     protected override async Task OnInitializedAsync()
     {
-        _users = await Api.GetUsersAsync() ?? [];
-        if (UserState.CurrentUser is null && _users.Count > 0) UserState.SetUser(_users[0]);
-        await LoadTasksAsync();
+        try
+        {
+            _users = await Api.GetUsersAsync() ?? [];
+            if (UserState.CurrentUser is null && _users.Count > 0) UserState.SetUser(_users[0]);
+            await LoadTasksAsync();
+        }
+        catch (Exception ex)
+        {
+            _error = $"Failed to load board: {ex.Message}";
+        }
 
         _hub = new HubConnectionBuilder()
             .WithUrl("http://notifications-service/hubs/notifications")
@@ -92,35 +110,69 @@
     private async Task CreateTaskAsync()
     {
         _error = null;
-        var res = await Api.CreateTaskAsync(ProjectId, new CreateTaskRequest(_newTaskTitle, null, _newTaskAssigneeId));
-        if (res.IsSuccessStatusCode)
+        try
         {
-            _newTaskTitle = string.Empty;
-            await LoadTasksAsync();
+            var res = await Api.CreateTaskAsync(ProjectId, new CreateTaskRequest(_newTaskTitle, null, _newTaskAssigneeId));
+            if (res.IsSuccessStatusCode)
+            {
+                _newTaskTitle = string.Empty;
+                await LoadTasksAsync();
+            }
+            else
+            {
+                _error = await res.Content.ReadAsStringAsync();
+            }
         }
-        else
+        catch (Exception ex)
         {
-            _error = await res.Content.ReadAsStringAsync();
+            _error = $"Failed to create task: {ex.Message}";
         }
     }
 
     private async Task OnDropAsync(KanbanStatus targetStatus)
     {
         if (_draggedTask is null || _draggedTask.Status == targetStatus) return;
-        _error = null;
-        var res = await Api.UpdateTaskStatusAsync(_draggedTask.Id, targetStatus);
-        if (res.IsSuccessStatusCode) await LoadTasksAsync();
-        else _error = await res.Content.ReadAsStringAsync();
+        await MoveTaskAsync(_draggedTask.Id, targetStatus);
         _draggedTask = null;
+    }
+
+    private async Task OnMoveSelectAsync(Guid taskId, string? rawStatus)
+    {
+        if (Enum.TryParse<KanbanStatus>(rawStatus, out var targetStatus))
+        {
+            await MoveTaskAsync(taskId, targetStatus);
+        }
+    }
+
+    private async Task MoveTaskAsync(Guid taskId, KanbanStatus targetStatus)
+    {
+        _error = null;
+        try
+        {
+            var res = await Api.UpdateTaskStatusAsync(taskId, targetStatus);
+            if (res.IsSuccessStatusCode) await LoadTasksAsync();
+            else _error = await res.Content.ReadAsStringAsync();
+        }
+        catch (Exception ex)
+        {
+            _error = $"Failed to move task: {ex.Message}";
+        }
     }
 
     private async Task OnReassignAsync(Guid taskId, string? rawUserId)
     {
         _error = null;
-        Guid? assigneeId = Guid.TryParse(rawUserId, out var id) ? id : null;
-        var res = await Api.UpdateTaskAssigneeAsync(taskId, assigneeId);
-        if (res.IsSuccessStatusCode) await LoadTasksAsync();
-        else _error = await res.Content.ReadAsStringAsync();
+        try
+        {
+            Guid? assigneeId = Guid.TryParse(rawUserId, out var id) ? id : null;
+            var res = await Api.UpdateTaskAssigneeAsync(taskId, assigneeId);
+            if (res.IsSuccessStatusCode) await LoadTasksAsync();
+            else _error = await res.Content.ReadAsStringAsync();
+        }
+        catch (Exception ex)
+        {
+            _error = $"Failed to reassign task: {ex.Message}";
+        }
     }
 
     public async ValueTask DisposeAsync()

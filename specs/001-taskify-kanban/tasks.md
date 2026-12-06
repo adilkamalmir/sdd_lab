@@ -97,8 +97,8 @@ description: "Task list for Taskify Kanban Platform"
 **Purpose**: Documentation, validation, and end-to-end verification
 
 - [X] T024 [P] Add XML doc comments to all public API endpoints and DTOs per Constitution Principle IV
-- [ ] T025 [P] Verify `dotnet build` and `dotnet test` pass across `Taskify.sln`
-- [ ] T026 Run `quickstart.md` end-to-end validation scenarios against running Aspire AppHost
+- [X] T025 [P] Verify `dotnet build` and `dotnet test` pass across `Taskify.sln`
+- [X] T026 Run `quickstart.md` end-to-end validation scenarios against running Aspire AppHost
 
 ---
 
@@ -143,3 +143,22 @@ Task: "T016 [P] [US2] Add FluentValidation validators in src/Taskify.ProjectsSer
 ## Phase 11: Convergence
 
 - [X] T034 Set `"ASPIRE_ALLOW_UNSECURED_TRANSPORT": "true"` in `environmentVariables` of the `http` profile (or configure `https` `applicationUrl`) in `src/Taskify.AppHost/Properties/launchSettings.json` so `Taskify.AppHost` starts without `OptionsValidationException` per US1/T002 (partial)
+
+## Phase 12: Convergence
+
+- [X] T035 Wrap `CreateProjectAsync` (and API calls) in `src/Taskify.Web/Components/Pages/Projects.razor` with `try/catch` error handling and ensure `src/Taskify.Web/wwwroot` exists so project creation failures surface clear UI errors instead of crashing the Blazor circuit per FR-003/FR-007/US2 (partial)
+- [X] T036 Create xUnit test projects `tests/Taskify.ProjectsService.Tests` and `tests/Taskify.NotificationsService.Tests` (and add to `Taskify.sln`) with API and validation tests covering project creation, task creation/moves/reassignment, comments, and `ActiveUserResolver` per plan: Project Structure / T001 / T025 (missing)
+- [X] T037 Create bUnit UI tests in `tests/Taskify.Web.Tests` (and add to `Taskify.sln`) covering `Projects.razor` project creation and user selection per US1/US2/T025 (missing)
+
+## Phase 13: Convergence
+
+- [X] T038 Add `try/catch` error handling and ensure HTML5 drag-and-drop (`ondragover`/`ondrop`) plus accessible column-move controls work reliably in `src/Taskify.Web/Components/Pages/KanbanBoard.razor` per FR-005/US2 (partial)
+- [X] T039 Create Robot Framework + SeleniumLibrary UI test suite in `tests/robot/taskify_ui.robot` (with `tests/robot/requirements.txt`) covering predefined user switching, project creation, task creation, forward/backward column moves (Engineer vs PM), task reassignment, and comments, and run it against the running app per US1/US2/US3/T026 (missing)
+
+## Phase 14: Convergence
+
+- [X] T040 Add `app.MapStaticAssets();` in `src/Taskify.Web/Program.cs` (and verify `http://localhost:5100/_framework/blazor.web.js` returns 200 OK) so Blazor InteractiveServer circuits connect and all UI buttons/drag-and-drop work per US1/US2/US3/T009 (partial)
+
+## Phase 15: Convergence
+
+- [X] T041 Retarget `src/Taskify.Web/Taskify.Web.csproj` and `tests/Taskify.Web.Tests/Taskify.Web.Tests.csproj` to `net11.0` (matching the installed .NET 11 SDK/runtime) and add `<ImportMap />` + `@Assets["_framework/blazor.web.js"]` in `src/Taskify.Web/Components/App.razor` so `_framework/blazor.web.js` is emitted in `staticwebassets.endpoints.json` and served with 200 OK, then run `dotnet test` and `robot` until all tests pass per US1/US2/US3/T009/T039 (contradicts)

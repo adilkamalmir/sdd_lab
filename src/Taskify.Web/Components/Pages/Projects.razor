@@ -46,12 +46,19 @@
 
     protected override async Task OnInitializedAsync()
     {
-        _users = await Api.GetUsersAsync() ?? [];
-        if (UserState.CurrentUser is null && _users.Count > 0)
+        try
         {
-            UserState.SetUser(_users[0]);
+            _users = await Api.GetUsersAsync() ?? [];
+            if (UserState.CurrentUser is null && _users.Count > 0)
+            {
+                UserState.SetUser(_users[0]);
+            }
+            _projects = await Api.GetProjectsAsync() ?? [];
         }
-        _projects = await Api.GetProjectsAsync() ?? [];
+        catch (Exception ex)
+        {
+            _error = $"Failed to load projects: {ex.Message}";
+        }
     }
 
     private void OnUserChanged(ChangeEventArgs e)
@@ -66,16 +73,23 @@
     private async Task CreateProjectAsync()
     {
         _error = null;
-        var res = await Api.CreateProjectAsync(new CreateProjectRequest(_newProjectName, _newProjectDesc));
-        if (res.IsSuccessStatusCode)
+        try
         {
-            _newProjectName = string.Empty;
-            _newProjectDesc = null;
-            _projects = await Api.GetProjectsAsync() ?? [];
+            var res = await Api.CreateProjectAsync(new CreateProjectRequest(_newProjectName, _newProjectDesc));
+            if (res.IsSuccessStatusCode)
+            {
+                _newProjectName = string.Empty;
+                _newProjectDesc = null;
+                _projects = await Api.GetProjectsAsync() ?? [];
+            }
+            else
+            {
+                _error = await res.Content.ReadAsStringAsync();
+            }
         }
-        else
+        catch (Exception ex)
         {
-            _error = await res.Content.ReadAsStringAsync();
+            _error = $"Failed to create project: {ex.Message}";
         }
     }
 }
